@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>КИБЕР-МАНИФЕСТ | Valeriy Volynets — МОЙ МАНИФЕСТ AI-ДИЗАЙНЕРА</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; color: #ccffdd; font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: crosshair; }
+        #matrix-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.3; pointer-events: none; }
+        .content { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .glitch { font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 800; color: #0f0; text-transform: uppercase; text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75); animation: glitch-shake 0.3s infinite alternate; }
+        @keyframes glitch-shake { 0% { transform: translate(0); } 20% { transform: translate(-2px, 1px); } 40% { transform: translate(-1px, -1px); } 60% { transform: translate(1px, 0); } 80% { transform: translate(1px, -1px); } 100% { transform: translate(0); } }
+        .terminal-line { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: #8aff80; background: rgba(0, 30, 0, 0.5); padding: 0.5rem 1rem; border-left: 4px solid #0f0; margin: 1.5rem 0; backdrop-filter: blur(5px); }
+        .neon-card { background: rgba(10, 20, 10, 0.6); backdrop-filter: blur(10px); border: 1px solid #1f3b1a; padding: 2rem; margin: 2rem 0; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(0,255,0,0.1); }
+        .neon-card:hover { border-color: #0f0; box-shadow: 0 0 35px rgba(0,255,0,0.3); transform: translateY(-5px); }
+        .cyber-button { background: none; border: 2px solid #0f0; color: #0f0; font-family: 'JetBrains Mono', monospace; padding: 0.75rem 2rem; font-size: 1.2rem; cursor: pointer; transition: 0.2s; margin: 1rem 1rem 1rem 0; }
+        .cyber-button:hover { background: #0f0; color: black; box-shadow: 0 0 25px #0f0; transform: scale(1.02); }
+        .interactive-zone { width: 100%; height: 400px; background: radial-gradient(circle at center, #0a2f0a, #000); margin: 3rem 0; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 1.5rem; border-radius: 20px; cursor: none; transition: all 0.1s; position: relative; overflow: hidden; }
+        .typewriter { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; border-right: 2px solid #0f0; white-space: pre-wrap; overflow: hidden; }
+        @media (max-width: 700px) { .content { padding: 1rem; } .neon-card { padding: 1rem; } }
+        footer { text-align: center; padding: 3rem 0; font-family: monospace; opacity: 0.7; border-top: 1px dashed #2a5a2a; margin-top: 3rem; }
+        .speaking-active { animation: pulse-glow 0.8s infinite; box-shadow: 0 0 20px #0f0; }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 #0f0; } 70% { box-shadow: 0 0 0 15px rgba(0,255,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,255,0,0); } }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+
+<div class="content">
+    <div class="terminal-line" id="boot-message">
+        [ system ] > Инициализация манифеста AI-дизайнера... [OK]<br>
+        [ core ] > Загрузка нейросетевого ядра... [OK]<br>
+        [ voice ] > Режим «Мой манифест» активирован. Проглатывание исключено.<br>
+    </div>
+
+    <div>
+        <button class="cyber-button" id="speak-btn">🔊 МОЙ МАНИФЕСТ (AI VOICE)</button>
+        <button class="cyber-button" id="stop-speech">⏹️ ОСТАНОВИТЬ</button>
+        <span id="voice-status" style="margin-left: 20px; font-family: monospace; color:#afa;"></span>
+    </div>
+
+    <div class="glitch">VALERIY VOLYNETS // AI NATIVE</div>
+    <div class="glitch" style="font-size: 2rem; margin-top: 0.5rem;">«ДИЗАЙН КАК КОМАНДА ТЕРМИНАЛА»</div>
+
+    <div class="neon-card">
+        <div class="typewriter" id="typewriter-text"></div>
+        <div style="margin-top: 1rem; font-size: 0.8rem; color: #8f8;">███ СИСТЕМНАЯ СБОРКА > РЕЗУЛЬТАТ ЗА 2 ЧАСА ███</div>
+    </div>
+
+    <div class="interactive-zone" id="interactiveZone">
+        <span id="coords">[ x: 0, y: 0 ]</span>
+        <div style="position: absolute; bottom: 20px; font-size: 0.8rem; opacity:0.6;">⚡ AI-сенсор: следи за мышью ⚡</div>
+    </div>
+
+    <div class="neon-card">
+        <h2 style="color:#ff5555;">>> МАТРИЦА ПОТЕРЬ СТАРОЙ ШКОЛЫ</h2>
+        <div id="loss-container" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+            <div class="loss-item" data-loss="1">⚠️ LOSS 01: Одна мысль — 5 повторений</div>
+            <div class="loss-item" data-loss="2">⚠️ LOSS 02: Смысл теряется на стыках</div>
+            <div class="loss-item" data-loss="3">⚠️ LOSS 03: Поздние правки в HTML/CSS</div>
+        </div>
+        <button class="cyber-button" id="delete-losses" style="margin-top: 1rem;">⌧ УДАЛИТЬ СТАРЫЙ ПРОЦЕСС (AI-оптимизация)</button>
+        <div id="loss-result" style="margin-top: 1rem; font-family: monospace;"></div>
+    </div>
+
+    <div class="neon-card">
+        <h2 style="color:#0f0;">⫸ НОВАЯ МОДЕЛЬ: СТРАТЕГИЧЕСКАЯ AI-СБОРКА</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+            <div style="background:#0a1f0a; padding:1rem;"><span style="color:#f55;">✖ СТАРЫЙ СЦЕНАРИЙ</span><ul style="margin-top:0.5rem; list-style:none;"><li>→ долгий цикл</li><li>→ дублирование</li><li>→ разрыв UX/UI/код</li></ul></div>
+            <div style="background:#0a2f0a; padding:1rem; border-left: 3px solid #0f0;"><span style="color:#0f0;">✓ НОВЫЙ СЦЕНАРИЙ</span><ul style="margin-top:0.5rem; list-style:none;"><li>→ одна логика сквозь pipeline</li><li>→ связанный пакет артефактов</li><li>→ учёт среды с первого дня</li></ul></div>
+        </div>
+        <div class="terminal-line">output: UX Brandbook + UI Kit + HTML/CSS-прототип + фронтенд-бриф за 1 постановку задачи</div>
+    </div>
+
+    <div class="neon-card">
+        <h2>⚡ ПЕРВЫЕ 30 ДНЕЙ: ЭФФЕКТЫ ДЛЯ КОМАНДЫ</h2>
+        <div class="timeline" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+            <div style="background:#111; padding: 1rem; flex:1;">🗓️ НЕДЕЛЯ 1 → вход в контекст, анализ потерь</div>
+            <div style="background:#111; padding: 1rem; flex:1;">🗓️ НЕДЕЛЯ 2 → умный pipeline, шаблоны промптов</div>
+            <div style="background:#111; padding: 1rem; flex:1;">🗓️ НЕДЕЛЯ 3 → дизайн-система, токены, компоненты</div>
+            <div style="background:#111; padding: 1rem; flex:1;">🗓️ НЕДЕЛЯ 4 → сокращение дистанции до handoff</div>
+        </div>
+    </div>
+
+    <div class="neon-card">
+        <h2>🧠 БИБЛИОТЕКА СИЛЫ: ИНСТРУМЕНТЫ AI-ДИЗАЙНЕРА</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1rem; margin-top: 1rem;">
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">⚡ FIGMA (система)</div>
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">🧠 MIDJOURNEY + DALL-E</div>
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">🤖 CLAUDE / ChatGPT</div>
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">💻 VS CODE (прототип)</div>
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">🎬 AFTER EFFECTS</div>
+            <div style="border:1px solid #2a5a2a; padding:1rem; text-align:center;">📐 СИСТЕМНОЕ МЫШЛЕНИЕ</div>
+        </div>
+        <p class="terminal-line" style="margin-top:1rem;">«Не команда мечты — а четкий промпт и один час времени.»</p>
+    </div>
+
+    <div class="neon-card" style="background:#030f03;">
+        <h2 style="color:#cfc;">/ ЧЕЛОВЕЧЕСКИЙ КОД /</h2>
+        <p style="font-size: 1.2rem; line-height: 1.4;">Я уважаю код. Я уважаю дизайн. Я не люблю бюрократию.<br>
+        AI не заменит мой вкус и логику. Но он сделает так, что вместо «перемещения квадратиков» вы получите концепцию + макет + тексты + рабочий прототип за 2 часа.<br><br>
+        Ваш проект заслуживает режиссуры, а не просто рендера.</p>
+        <div style="margin-top: 2rem; text-align:right;">
+            <div style="font-size: 2rem; font-weight: bold;">Valeriy Volynets</div>
+            <div>AI Native Designer / System Director</div>
+            <div style="font-size:0.7rem;">~/manifesto_v3.2 > «Мой манифест» — фикс озвучки. Бомба усилена.</div>
+        </div>
+    </div>
+
+    <footer>
+        <span id="live-clock"></span> // СИСТЕМА ГОТОВА К ЗАПУСКУ // [[ AI-РЕЖИМ: АКТИВЕН ]]
+    </footer>
+</div>
+
+<script>
+    // ========== 1. МАТРИЦА ==========
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const chars = "01アイウエオカキクケコアイウエオABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+{}[]<>?~";
+    const fontSize = 18;
+    let columns = canvas.width / fontSize;
+    let drops = [];
+    function initDrops() {
+        columns = canvas.width / fontSize;
+        drops = [];
+        for (let i = 0; i < columns; i++) drops[i] = Math.floor(Math.random() * -canvas.height / fontSize);
+    }
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f0";
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initDrops(); });
+    initDrops();
+    setInterval(drawMatrix, 45);
+
+    // ========== 2. ПЕЧАТНЫЙ ТЕКСТ ==========
+    const typewriterEl = document.getElementById('typewriter-text');
+    const fullText = "Я смотрю на дизайн не как на производство красивых макетов, а как на управляемую систему получения результата. Сильный дизайнер сегодня — это системный режиссёр, соединяющий креатив, UX, AI-ускорение и код в единый pipeline без потерь.";
+    let i = 0;
+    function typeWriter() {
+        if (i < fullText.length) {
+            typewriterEl.innerHTML += fullText.charAt(i);
+            i++;
+            setTimeout(typeWriter, 35);
+        } else { typewriterEl.style.borderRight = 'none'; }
+    }
+    typeWriter();
+
+    // ========== 3. ГОЛОС — ФИНАЛЬНЫЙ ФИКС «МОЙ МАНИФЕСТ» ==========
+    const speakBtn = document.getElementById('speak-btn');
+    const stopBtn = document.getElementById('stop-speech');
+    const voiceStatus = document.getElementById('voice-status');
+    let utterance = null;
+    let isSpeaking = false;
+
+    function getRussianVoice() {
+        return new Promise((resolve) => {
+            let voices = window.speechSynthesis.getVoices();
+            if (voices.length) {
+                const ruVoice = voices.find(v => v.lang.includes('ru') && v.localService === true) || voices.find(v => v.lang.includes('ru')) || voices[0];
+                resolve(ruVoice);
+            } else {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    voices = window.speechSynthesis.getVoices();
+                    const ruVoice = voices.find(v => v.lang.includes('ru') && v.localService === true) || voices.find(v => v.lang.includes('ru')) || voices[0];
+                    resolve(ruVoice);
+                };
+            }
+        });
+    }
+
+    async function speakManifesto() {
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            voiceStatus.innerText = '⏸️ Остановлено';
+            isSpeaking = false;
+            return;
+        }
+        
+        voiceStatus.innerText = '🎤 Загрузка голоса...';
+        
+        // ГЛАВНЫЙ ФИКС: текст начинается с «Мой манифест.» + пауза через запятую
+        const manifestoFull = 
+            "Мой манифест. " +
+            "Я смотрю на дизайн не как на производство красивых макетов, а как на управляемую систему получения результата. " +
+            "Сильный дизайнер сегодня — это системный режиссёр, соединяющий креатив, UX, AI ускорение и код в единый пайплайн без потерь. " +
+            "Новая модель: стратегическая AI-сборка продукта. Уважение к коду и дизайну. " +
+            "AI не заменяет мышление, он убирает рутину. " +
+            "Потери старой школы: повторение смыслов, разрыв между UX, UI и кодом, поздние правки — удаляются. " +
+            "Результат: концепция, макет, тексты и прототип за 2 часа. " +
+            "Ваш проект заслуживает режиссуры, а не просто рендера. " +
+            "Valeriy Volynets. AI Native Designer. Системный директор.";
+        
+        const voice = await getRussianVoice();
+        utterance = new SpeechSynthesisUtterance(manifestoFull);
+        utterance.lang = 'ru-RU';
+        utterance.rate = 0.92;   // чуть быстрее для уверенности
+        utterance.pitch = 1.0;
+        if (voice) utterance.voice = voice;
+        
+        utterance.onstart = () => {
+            isSpeaking = true;
+            voiceStatus.innerHTML = '🔴 ОЗВУЧИВАНИЕ: «Мой манифест...»';
+            speakBtn.classList.add('speaking-active');
+        };
+        utterance.onend = () => {
+            isSpeaking = false;
+            voiceStatus.innerHTML = '✅ Манифест озвучен полностью';
+            speakBtn.classList.remove('speaking-active');
+            setTimeout(() => { if (voiceStatus.innerHTML === '✅ Манифест озвучен полностью') voiceStatus.innerHTML = ''; }, 2000);
+        };
+        utterance.onerror = () => {
+            isSpeaking = false;
+            voiceStatus.innerHTML = '❌ Ошибка речи';
+            speakBtn.classList.remove('speaking-active');
+        };
+        
+        window.speechSynthesis.cancel();
+        // Небольшая задержка для чистоты старта
+        setTimeout(() => { window.speechSynthesis.speak(utterance); }, 80);
+    }
+    
+    speakBtn.addEventListener('click', speakManifesto);
+    stopBtn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        voiceStatus.innerHTML = '⏹️ Остановлено';
+        speakBtn.classList.remove('speaking-active');
+        setTimeout(() => { if (voiceStatus.innerHTML === '⏹️ Остановлено') voiceStatus.innerHTML = ''; }, 1500);
+    });
+
+    // ========== 4. ИНТЕРАКТИВ ==========
+    const zone = document.getElementById('interactiveZone');
+    const coordsSpan = document.getElementById('coords');
+    zone.addEventListener('mousemove', (e) => {
+        const rect = zone.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        coordsSpan.innerText = `[ x: ${Math.round(x)}, y: ${Math.round(y)} ] · AI-сканирование`;
+        zone.style.background = `radial-gradient(circle at ${x}px ${y}px, #1a4a1a, #000)`;
+    });
+    zone.addEventListener('mouseleave', () => {
+        zone.style.background = "radial-gradient(circle at center, #0a2f0a, #000)";
+        coordsSpan.innerText = `[ x: 0, y: 0 ]`;
+    });
+
+    // ========== 5. УДАЛЕНИЕ ПОТЕРЬ ==========
+    const delBtn = document.getElementById('delete-losses');
+    const lossContainer = document.getElementById('loss-container');
+    const lossResultDiv = document.getElementById('loss-result');
+    delBtn.addEventListener('click', () => {
+        const items = document.querySelectorAll('.loss-item');
+        items.forEach(item => { item.style.opacity = '0'; item.style.transform = 'translateX(30px)'; item.style.transition = '0.3s'; });
+        setTimeout(() => {
+            lossContainer.innerHTML = '<div style="color:#0f0; font-family:monospace;">✅ ВСЕ ПОТЕРИ УДАЛЕНЫ. НОВАЯ AI-СБОРКА АКТИВИРОВАНА.</div>';
+            lossResultDiv.innerHTML = '🚀 pipeline перестроен. Потерь нет. Эффективность +70%';
+        }, 350);
+    });
+
+    // ========== 6. ЧАСЫ ==========
+    function updateClock() { document.getElementById('live-clock').innerHTML = new Date().toLocaleTimeString('ru-RU'); }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    console.log("%c🚀 КИБЕР-МАНИФЕСТ v3.2 | «Мой манифест» — 100% защита от проглатывания | Valeriy Volynets", "color: #0f0; font-size: 14px; font-family: monospace;");
+</script>
+</body>
+</html>
